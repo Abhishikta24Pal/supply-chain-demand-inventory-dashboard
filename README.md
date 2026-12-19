@@ -3,6 +3,7 @@
 A Power BI project that looks at demand, stock levels and forecast accuracy across five warehouses. It flags products that are running short, overstocked or sitting on the shelf too long, and compares the forecast with actual sales.
 
 I built it to practise the full analyst workflow, from messy data to clear recommendations.
+Along with Power BI, I have practiced on the same dataset in BigQuery and Tableau
 
 ![Overview](docs/01_OVERVIEW.png)
 
@@ -41,6 +42,8 @@ I deliberately built in problems such as duplicates, missing values, inconsisten
 
 Additional Used:
 - **BigQuery:** the same cleaned data loaded into a cloud warehouse, with SQL queries reproducing key metrics
+- **Tableau:** Created dashboard "Forecast Accuracy: Supply Chain Analytics"
+
 
 ## How it works
 
@@ -87,9 +90,15 @@ Additional Used:
 
 Daily sales is the average of the last 90 days. Seasonality is ignored. Negative values are treated as entry errors, which I would normally confirm with the data owner.
 
-## Extra: BigQuery
+## Extra: 
 
+## BigQuery:
 I also loaded the cleaned CSVs into Google BigQuery (free sandbox) and wrote three queries in `sql/03_bigquery_queries.sql`: sales by category, forecast accuracy by category (MAE, MAPE, bias) and month-over-month demand using a window function. The results match the Power BI dashboard.
+
+## Tableau:
+Tableau Public version of the forecast accuracy views: 
+https://public.tableau.com/views/SupplyChainForecastAccuracy/ForecastAccuracySupplyChainAnalytics?:language=en-US&publish=yes&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link
+
 
 ![BigQuery results](docs/05_bigquery_results.png)
 
