@@ -39,6 +39,9 @@ I deliberately built in problems such as duplicates, missing values, inconsisten
 - **Power Query:** sets data types, fills gaps and adds columns
 - **Power BI and DAX:** data model, measures and the dashboard
 
+Additional Used:
+- **BigQuery:** the same cleaned data loaded into a cloud warehouse, with SQL queries reproducing key metrics
+
 ## How it works
 
 1. **Profile** the raw data with SQL to count each problem (`sql/01_data_profiling.sql`)
@@ -84,6 +87,14 @@ I deliberately built in problems such as duplicates, missing values, inconsisten
 
 Daily sales is the average of the last 90 days. Seasonality is ignored. Negative values are treated as entry errors, which I would normally confirm with the data owner.
 
+## Extra: BigQuery
+
+I also loaded the cleaned CSVs into Google BigQuery (free sandbox) and wrote three queries in `sql/03_bigquery_queries.sql`: sales by category, forecast accuracy by category (MAE, MAPE, bias) and month-over-month demand using a window function. The results match the Power BI dashboard.
+
+![BigQuery results](docs/05_bigquery_results.png)
+
+To try it: create a dataset called `supply_chain`, upload the five CSVs from `data/clean/` as tables with the same names (schema auto-detect), then run the queries.
+
 ## Project structure
 
 ```
@@ -91,7 +102,7 @@ Daily sales is the average of the last 90 days. Seasonality is ignored. Negative
 ├── data/
 │   ├── supply_chain_data/   raw generated data (CSV and SQLite database)
 │   └── clean/               cleaned tables used by Power BI
-├── sql/         profiling and cleaning queries
+├── sql/         profiling, cleaning queries and BigQuery queries
 ├── powerbi/     Power BI report file (.pbix)
 └── docs/        screenshots and the insights PDF
 ```
